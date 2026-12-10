@@ -1,337 +1,151 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { COMPANY, GROUP } from '@/lib/site';
+import { SERVICES } from '@/content/services';
+
+export const metadata = {
+  title: { absolute: 'Investment Consultant in Dubai | Golden Desert Investment Consultant' },
+  alternates: { canonical: '/' },
+};
+
+const principles = [
+  {
+    title: 'We look at the downside first',
+    text: 'Before we talk about returns, we work out what happens if rents fall, a build runs late or a buyer pulls out. If we can live with that, we go ahead.',
+  },
+  {
+    title: 'Every deal has its own company',
+    text: 'Each investment sits in its own special purpose vehicle (SPV), with its own bank account and books. Your money stays tied to the asset you chose.',
+  },
+  {
+    title: 'You can always reach the people deciding',
+    text: 'There are four of us. You deal with the partners directly, from the first call to the exit.',
+  },
+];
 
 export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-screen min-h-[700px] flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {/* Hero Background Image */}
-          <Image
-            src="/hero-desert-villas.jpg"
-            alt="Aerial view of a Golden Desert residential villa community at golden hour"
-            fill
-            priority
-            quality={90}
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/50" />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/65 via-navy/20 to-transparent" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="max-w-3xl"
-          >
-            <div className="mb-8">
-              <Image src="/gd-logo-dark.png" alt="Golden Desert Investment Consultant" width={160} height={160} className="object-contain" />
-            </div>
-            <span className="text-gold font-semibold text-xs uppercase tracking-[0.15em] mb-6 block">
-              Dubai · Est. 2024
-            </span>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-medium text-white mb-6 leading-[1.05] -tracking-[0.01em]">
-              Regional expertise.
-              <span className="text-gold italic font-normal block">Global</span> standards.
+      <section className="px-6 sm:px-10 lg:px-16 xl:px-20 pt-14 md:pt-20 pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+          <div className="lg:col-span-6">
+            <p className="label text-gold mb-6">Investment advisory · Dubai</p>
+            <h1 className="text-[2.6rem] md:text-6xl xl:text-[4.4rem] leading-[1.04]">
+              Real estate and private investment in Dubai, done carefully.
             </h1>
-            <p className="text-white/82 text-lg md:text-xl mb-10 max-w-2xl leading-relaxed">
-              Golden Desert Investment Consultant is an independent advisory firm deploying institutional capital across the UAE and wider MENA region. We structure, underwrite, and steward investments with the discipline of a family office and the agility of a founder-led team.
+            <p className="mt-7 text-lg md:text-xl text-ink-soft leading-relaxed max-w-xl">
+              Golden Desert Investment Consultant finds, checks and structures investments in the UAE for private investors and family offices. Our own brokerage and building company handle the buying, selling and building.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/contact"
-                className="bg-gold hover:bg-gold-light text-navy font-medium px-8 py-4 rounded-sm text-center transition-all duration-200 text-sm uppercase tracking-[0.05em]"
-              >
-                Request an Introduction
+            <div className="mt-9 flex flex-col sm:flex-row gap-3">
+              <Link href="/contact" className="bg-navy text-white hover:bg-navy-deep px-7 py-3.5 text-[15px] text-center transition-colors">
+                Arrange an introduction
               </Link>
-              <Link
-                href="/about"
-                className="border border-white/40 hover:border-gold text-white hover:text-gold font-medium px-8 py-4 rounded-sm text-center transition-all duration-200 text-sm uppercase tracking-[0.05em]"
-              >
-                Our Approach
+              <Link href="/services" className="border border-ink/25 hover:border-ink px-7 py-3.5 text-[15px] text-center transition-colors">
+                What we do
               </Link>
             </div>
-          </motion.div>
-        </div>
-
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40"
-        >
-          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </motion.div>
-      </section>
-
-      {/* Stats */}
-      <section className="bg-cream py-12 border-t border-navy/10 border-b border-navy/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="font-serif text-3xl lg:text-4xl font-medium text-navy mb-2">
-                UAE <span className="text-gold-dark">·</span> MENA
-              </div>
-              <div className="text-xs text-grey uppercase tracking-[0.1em]">Primary Focus</div>
-            </div>
-            <div className="text-center">
-              <div className="font-serif text-3xl lg:text-4xl font-medium text-navy mb-2">
-                <span className="text-gold-dark">3</span>
-              </div>
-              <div className="text-xs text-grey uppercase tracking-[0.1em]">Sector Verticals</div>
-            </div>
-            <div className="text-center">
-              <div className="font-serif text-3xl lg:text-4xl font-medium text-navy mb-2">
-                <span className="text-gold-dark">SPV</span>
-              </div>
-              <div className="text-xs text-grey uppercase tracking-[0.1em]">Structured Deals</div>
-            </div>
-            <div className="text-center">
-              <div className="font-serif text-3xl lg:text-4xl font-medium text-navy mb-2">
-                <span className="text-gold-dark">4</span>
-              </div>
-              <div className="text-xs text-grey uppercase tracking-[0.1em]">Partners & Directors</div>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[4/3] w-full">
+              <Image
+                src="/photos/dubai-marina-aerial.jpg"
+                alt="Dubai Marina and Palm Jumeirah from above"
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* What we do */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-navy mb-4">Disciplined capital. Deliberate returns.</h2>
-            <p className="text-grey text-lg leading-relaxed">
-              We originate, structure, and manage investment opportunities where our regional access and analytical rigour create asymmetric outcomes.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0 }}
-              className="bg-white border border-navy/8 p-10 transition-all duration-200 hover:border-gold hover:-translate-y-0.5 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 text-gold-dark mb-6">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-full h-full">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                </svg>
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-navy mb-3">Investment Management</h3>
-              <p className="text-grey text-sm leading-relaxed mb-4">
-                End-to-end portfolio construction: origination, due diligence, structuring, execution, and ongoing asset management across real estate, construction, and private business.
-              </p>
-              <ul className="space-y-2 text-sm text-grey">
-                <li>• Origination from proprietary regional network</li>
-                <li>• Underwriting with downside-first modelling</li>
-                <li>• Active asset management through exit</li>
-              </ul>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="bg-white border border-navy/8 p-10 transition-all duration-200 hover:border-gold hover:-translate-y-0.5 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 text-gold-dark mb-6">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-full h-full">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-                </svg>
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-navy mb-3">SPV Structuring</h3>
-              <p className="text-grey text-sm leading-relaxed mb-4">
-                Bespoke special-purpose vehicles for real estate and operating assets. Clean legal perimeters, transparent fund flow, and investor-friendly waterfall economics.
-              </p>
-              <ul className="space-y-2 text-sm text-grey">
-                <li>• Deal-specific legal perimeters</li>
-                <li>• Institutional documentation suite</li>
-                <li>• Clean waterfall mechanics</li>
-              </ul>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-white border border-navy/8 p-10 transition-all duration-200 hover:border-gold hover:-translate-y-0.5 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 text-gold-dark mb-6">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-full h-full">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                </svg>
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-navy mb-3">Due Diligence</h3>
-              <p className="text-grey text-sm leading-relaxed mb-4">
-                Deep, document-driven diligence on sponsors, assets, and jurisdictions. We say no more than we say yes — and our investors thank us for it.
-              </p>
-              <ul className="space-y-2 text-sm text-grey">
-                <li>• Legal & title diligence</li>
-                <li>• Sponsor & counterparty background</li>
-                <li>• Financial & commercial underwriting</li>
-              </ul>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Philosophy */}
-      <section className="py-24 bg-navy">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-gold font-medium text-xs uppercase tracking-[0.15em] mb-6 block">Philosophy</span>
-          <h2 className="font-serif text-3xl md:text-4xl font-medium text-white mb-6 leading-tight">
-            Built for investors who expect more than product.
-          </h2>
-          <p className="text-white/90 text-lg mb-8 leading-relaxed">
-            We operate as an extension of our investors' own teams. Every deal is underwritten against the question: <em className="italic">would we put our own capital into this, on these terms?</em> If the answer isn't an unequivocal yes, we pass.
+      {/* Short statement */}
+      <section className="border-y border-line bg-paper-deep/60">
+        <div className="px-6 sm:px-10 lg:px-16 xl:px-20 py-16 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <p className="label text-ink-soft lg:col-span-3">Who we are</p>
+          <p className="lg:col-span-9 font-serif text-2xl md:text-[2rem] leading-snug max-w-4xl">
+            We are a small Dubai firm. We put investors into a few UAE deals we have checked ourselves, mostly residential property and build or renovate projects, and we look after them until they are sold.
           </p>
-          <p className="text-white/82 leading-relaxed mb-12 max-w-3xl mx-auto">
-            That discipline is the reason our pipeline is curated — not packaged — and why we limit the number of investors per vehicle. Independence matters. So does alignment.
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="px-6 sm:px-10 lg:px-16 xl:px-20 py-20 md:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4">
+            <p className="label text-gold mb-4">Services</p>
+            <h2 className="text-3xl md:text-4xl leading-tight">Four things we do for investors.</h2>
+            <Link href="/services" className="inline-block mt-6 text-[15px] link-underline">Read about our services →</Link>
+          </div>
+          <ol className="lg:col-span-8 border-t border-line">
+            {SERVICES.map((s, i) => (
+              <li key={s.slug} className="grid grid-cols-12 gap-4 py-7 border-b border-line">
+                <span className="col-span-2 md:col-span-1 font-serif text-xl text-gold tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                <div className="col-span-10 md:col-span-11">
+                  <h3 className="text-2xl">{s.title}</h3>
+                  <p className="mt-2 text-ink-soft leading-relaxed max-w-2xl">{s.short}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Principles */}
+      <section className="bg-navy text-white">
+        <div className="px-6 sm:px-10 lg:px-16 xl:px-20 py-20 md:py-24">
+          <p className="label text-gold-light mb-4">How we work</p>
+          <h2 className="text-3xl md:text-4xl leading-tight max-w-2xl">Would we put our own money in, on these terms? If not, we pass.</h2>
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-14">
+            {principles.map((p) => (
+              <div key={p.title} className="border-t border-white/20 pt-6">
+                <h3 className="text-xl">{p.title}</h3>
+                <p className="mt-3 text-white/70 leading-relaxed">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Group */}
+      <section className="px-6 sm:px-10 lg:px-16 xl:px-20 py-20 md:py-24">
+        <div className="max-w-3xl">
+          <p className="label text-gold mb-4">The group</p>
+          <h2 className="text-3xl md:text-4xl leading-tight">A brokerage and a builder under the same roof.</h2>
+          <p className="mt-5 text-lg text-ink-soft leading-relaxed">
+            Golden Desert works alongside two sister companies in Dubai. It means we can price a purchase, a renovation and a resale with people we work with every day.
           </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0 }}
-              className="text-center"
-            >
-              <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-gold font-serif text-2xl font-semibold">1</span>
+        </div>
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10">
+          {GROUP.map((g) => (
+            <a key={g.name} href={g.url} target="_blank" rel="noopener" className="group block">
+              <div className="relative aspect-[3/2] overflow-hidden">
+                <Image src={g.image} alt={g.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
               </div>
-              <h3 className="font-serif text-xl font-semibold text-white mb-3">Capital preservation first</h3>
-              <p className="text-white/75 text-sm leading-relaxed">
-                Downside scenarios modelled before upside. No exceptions.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="text-center"
-            >
-              <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-gold font-serif text-2xl font-semibold">2</span>
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-white mb-3">Structural alignment</h3>
-              <p className="text-white/75 text-sm leading-relaxed">
-                Sponsors have skin in the game. Waterfalls reward outcomes, not activity.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-center"
-            >
-              <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-gold font-serif text-2xl font-semibold">3</span>
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-white mb-3">Transparency always</h3>
-              <p className="text-white/75 text-sm leading-relaxed">
-                Quarterly reporting, open books, direct access to decision-makers.
-              </p>
-            </motion.div>
-          </div>
+              <p className="label text-ink-soft mt-5">{g.role}</p>
+              <h3 className="text-2xl mt-1">{g.name} <span className="text-gold">↗</span></h3>
+              <p className="mt-2 text-ink-soft leading-relaxed">{g.summary}</p>
+            </a>
+          ))}
         </div>
       </section>
 
-      {/* Portfolio Focus */}
-      <section className="py-24 bg-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-navy mb-4">Three sectors. One thesis.</h2>
-            <p className="text-grey text-lg leading-relaxed">
-              Regional demographic tailwinds, institutional-grade assets, and operational expertise we can underwrite because we live it.
+      {/* Contact */}
+      <section className="border-t border-line bg-paper-deep/60">
+        <div className="px-6 sm:px-10 lg:px-16 xl:px-20 py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-7">
+            <h2 className="text-3xl md:text-4xl leading-tight">Thinking about investing in Dubai?</h2>
+            <p className="mt-4 text-lg text-ink-soft leading-relaxed max-w-xl">
+              Tell us what you are looking for. We reply within two working days and usually start with a call.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mt-12">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0 }}
-              className="bg-white border border-navy/8 p-10 text-center"
-            >
-              <div className="font-serif text-5xl lg:text-6xl font-medium text-gold-dark line-height-1 mb-2">65<span className="text-xl">%</span></div>
-              <div className="text-navy font-medium text-sm uppercase tracking-[0.1em] mb-4">Real Estate</div>
-              <p className="text-grey text-sm leading-relaxed">
-                Income-generating residential, commercial, and mixed-use assets across Dubai freehold districts.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="bg-white border border-navy/8 p-10 text-center"
-            >
-              <div className="font-serif text-5xl lg:text-6xl font-medium text-gold-dark line-height-1 mb-2">25<span className="text-xl">%</span></div>
-              <div className="text-navy font-medium text-sm uppercase tracking-[0.1em] mb-4">Construction</div>
-              <p className="text-grey text-sm leading-relaxed">
-                Build-to-sell and fit-out projects executed by our affiliated contractor, Desert Build LLC.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-white border border-navy/8 p-10 text-center"
-            >
-              <div className="font-serif text-5xl lg:text-6xl font-medium text-gold-dark line-height-1 mb-2">10<span className="text-xl">%</span></div>
-              <div className="text-navy font-medium text-sm uppercase tracking-[0.1em] mb-4">Private Business</div>
-              <p className="text-grey text-sm leading-relaxed">
-                Minority stakes in operating businesses with defensible cash flow and owner-operator alignment.
-              </p>
-            </motion.div>
+          <div className="lg:col-span-5 space-y-3 text-[15px]">
+            <p><span className="text-ink-soft">Email</span><br /><a href={`mailto:${COMPANY.email}`} className="font-serif text-2xl link-underline">{COMPANY.email}</a></p>
+            <p className="text-ink-soft">{COMPANY.addressOneLine}</p>
+            <Link href="/contact" className="inline-block mt-2 bg-navy text-white hover:bg-navy-deep px-7 py-3.5 transition-colors">Send an enquiry</Link>
           </div>
-        </div>
-      </section>
-
-      {/* CTA Banner */}
-      <section className="py-20 bg-navy relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,169,97,0.1)_0%,transparent_60%)]"></div>
-        </div>
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="text-gold font-medium text-xs uppercase tracking-[0.15em] mb-6 block">Invest with us</span>
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-white mb-4 leading-tight max-w-3xl mx-auto">Considering your next investment allocation?</h2>
-            <p className="text-white/82 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
-              Golden Desert works with a select group of qualified investors. If our approach resonates, we'd welcome an introductory conversation.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-block bg-gold hover:bg-gold-light text-navy font-medium px-10 py-4 rounded-sm transition-all duration-200 text-sm uppercase tracking-[0.05em]"
-            >
-              Request an Introduction
-            </Link>
-          </motion.div>
         </div>
       </section>
     </>

@@ -1,169 +1,86 @@
-'use client';
-
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import Link from 'next/link';
+import PageHeader from '@/components/PageHeader';
+import { pageMeta } from '@/lib/meta';
+
+export const metadata = pageMeta(
+  'Real Estate Investment Approach in Dubai',
+  'What Golden Desert invests in: Dubai residential property, build and renovate projects with Desert Build, and selected private businesses. How we choose and judge each deal.',
+  '/portfolio',
+);
 
 const sectors = [
   {
-    pct: '65',
-    label: 'Real Estate',
-    description: 'Income-generating residential, commercial, and mixed-use assets. Primary focus on freehold districts with clear demand drivers and sponsor-level alignment.',
+    title: 'Residential property',
+    text: 'Apartments and villas in Dubai freehold areas where people want to live and rent. This is most of what we do.',
   },
   {
-    pct: '25',
-    label: 'Construction',
-    description: 'Build-to-sell villa and fit-out projects, delivered in partnership with Desert Build LLC. Vertical integration lets us underwrite cost and timeline with confidence.',
+    title: 'Build and renovate',
+    text: 'Villa builds and renovations carried out by our sister company, Desert Build. Because we work with them every day, we can price the work and the timeline with confidence.',
   },
   {
-    pct: '10',
-    label: 'Private Business',
-    description: 'Minority stakes in operating businesses with defensible cash flow, sensible valuations, and owner-operators we respect. Selective, not opportunistic.',
+    title: 'Private businesses',
+    text: 'Now and then, a minority stake in an established business with steady cash flow and an owner who runs it.',
   },
 ];
 
-const geoFocus = [
-  { region: 'United Arab Emirates', mandate: 'Core', detail: 'Primary mandate, Dubai core' },
-  { region: 'Wider MENA (Saudi, Bahrain, Oman)', mandate: 'Selective', detail: '' },
-  { region: 'Outside MENA', mandate: 'Exception', detail: 'Case-by-case co-investment' },
-];
-
-const approach = [
-  {
-    title: 'Quality over quantity',
-    description: 'We pass on more opportunities than we pursue. Every investment has to beat a high bar on sponsor quality, asset fundamentals, and alignment.',
-  },
-  {
-    title: 'Asymmetric risk-reward',
-    description: 'We model downside scenarios first. If we can live with the worst case, the base and upside cases take care of themselves.',
-  },
-  {
-    title: 'Long-horizon thinking',
-    description: 'We are not flippers. Our target hold periods are measured in years, and our returns are measured after tax, fees, and time value.',
-  },
+const tests = [
+  { title: 'Fewer, better deals', text: 'We turn down far more than we take on. Each deal has to pass on the asset, the seller or developer, and the terms.' },
+  { title: 'Downside first', text: 'We work out the bad case before the good one. If the bad case is acceptable, the rest usually takes care of itself.' },
+  { title: 'Patient money', text: 'We plan to hold for years, not months, and we judge returns after fees, costs and time.' },
+  { title: 'Honest reporting', text: 'We report returns after all fees and keep paper gains separate from money actually paid out.' },
 ];
 
 export default function PortfolioPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative h-[50vh] min-h-[400px] flex items-center">
-        <div className="absolute inset-0">
-          <Image src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80" alt="Portfolio" fill className="object-cover" />
-          <div className="absolute inset-0 bg-navy/80" />
+      <PageHeader
+        label="Approach"
+        title="What we invest in, and how we decide."
+        intro="We stick to what we know: Dubai property and the build work around it. Here is where we look and the tests every deal has to pass."
+      />
+
+      <section className="px-6 sm:px-10 lg:px-16 xl:px-20 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-5">
+          <div className="relative aspect-[4/5]">
+            <Image src="/photos/bellevue-living.jpg" alt="Living room in a renovated Dubai apartment" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          </div>
         </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <span className="text-gold font-semibold text-xs uppercase tracking-[0.15em] mb-4 block">Portfolio &amp; Strategy</span>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium text-white leading-tight max-w-4xl">
-              Concentrated by sector. Deliberate by design.
-            </h1>
-            <p className="text-white/80 text-lg mt-6 max-w-3xl leading-relaxed">
-              Our portfolio is built on the sectors where our regional access and operational capability give us a durable edge — real estate, construction, and private business.
-            </p>
-          </motion.div>
+        <div className="lg:col-span-7">
+          <p className="label text-gold mb-4">Where we invest</p>
+          <h2 className="text-3xl md:text-4xl">Dubai first. Elsewhere only for a good reason.</h2>
+          <p className="mt-5 text-lg text-ink-soft leading-relaxed max-w-2xl">
+            Dubai is our home market. We look at the rest of the UAE and the wider region only when a specific deal or partner justifies the extra work. If we can&apos;t check a place as thoroughly as Dubai, we don&apos;t invest there.
+          </p>
+          <ul className="mt-10 border-t border-line">
+            {sectors.map((s) => (
+              <li key={s.title} className="py-6 border-b border-line">
+                <h3 className="text-2xl">{s.title}</h3>
+                <p className="mt-2 text-ink-soft leading-relaxed">{s.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Sector Allocation */}
-      <section className="py-24 bg-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-navy mb-4">Target portfolio composition.</h2>
-            <p className="text-grey text-lg">Indicative target allocation across active mandates. Actual weights vary by vehicle and investor appetite.</p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-            {sectors.map((sector, i) => (
-              <motion.div
-                key={sector.label}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                className="bg-white border border-navy/8 p-10 text-center"
-              >
-                <div className="font-serif text-5xl lg:text-6xl font-medium text-gold-dark mb-2">{sector.pct}<span className="text-xl">%</span></div>
-                <div className="text-navy font-medium text-sm uppercase tracking-[0.1em] mb-4">{sector.label}</div>
-                <p className="text-grey text-sm leading-relaxed">{sector.description}</p>
-              </motion.div>
+      <section className="bg-paper-deep/60 border-y border-line">
+        <div className="px-6 sm:px-10 lg:px-16 xl:px-20 py-20">
+          <p className="label text-gold mb-4">How we judge a deal</p>
+          <h2 className="text-3xl md:text-4xl max-w-2xl">The same tests whatever the size of the cheque.</h2>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-10">
+            {tests.map((t) => (
+              <div key={t.title} className="border-t border-line pt-5">
+                <h3 className="text-xl">{t.title}</h3>
+                <p className="mt-2 text-ink-soft leading-relaxed">{t.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Geographic Focus */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <span className="text-gold font-semibold text-xs uppercase tracking-[0.15em] mb-4 block">Geography</span>
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-navy mb-6">UAE first. MENA as opportunity demands.</h2>
-            <p className="text-grey text-lg leading-relaxed mb-12 max-w-3xl">
-              Dubai is our home market and the core of our pipeline. We extend selectively into Abu Dhabi, the Northern Emirates, and wider MENA where a specific opportunity, counterparty, or thesis justifies the diligence investment. We do not pursue exposure for diversification&apos;s sake. If we can&apos;t underwrite a jurisdiction to the same standard as the UAE, we don&apos;t put investor capital there.
-            </p>
-          </motion.div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full max-w-2xl">
-              <thead>
-                <tr className="border-b border-navy/10">
-                  <th className="text-left py-3 text-sm font-semibold text-navy uppercase tracking-wider">Region</th>
-                  <th className="text-left py-3 text-sm font-semibold text-navy uppercase tracking-wider">Mandate</th>
-                </tr>
-              </thead>
-              <tbody>
-                {geoFocus.map((row) => (
-                  <tr key={row.region} className="border-b border-navy/5">
-                    <td className="py-4 text-sm text-charcoal">{row.region}</td>
-                    <td className="py-4 text-sm">
-                      <span className="font-semibold text-gold-dark">{row.mandate}</span>
-                      {row.detail && <span className="text-grey"> — {row.detail}</span>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Investment Approach */}
-      <section className="py-24 bg-navy">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12">
-            <span className="text-gold font-semibold text-xs uppercase tracking-[0.15em] mb-4 block">Approach</span>
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-white mb-4">How we think about an opportunity.</h2>
-            <p className="text-white/70 text-lg">We apply the same underwriting lens whether the cheque is 1 million dirhams or 100.</p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {approach.map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                className="bg-white/5 border border-white/10 p-8"
-              >
-                <h3 className="font-serif text-xl font-medium text-white mb-3">{item.title}</h3>
-                <p className="text-white/70 text-sm leading-relaxed">{item.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Performance Philosophy */}
-      <section className="py-24 bg-cream">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <span className="text-gold font-semibold text-xs uppercase tracking-[0.15em] mb-4 block">Performance</span>
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-navy mb-6">Returns measured the way investors measure them.</h2>
-            <p className="text-grey text-lg leading-relaxed">
-              We report net-to-investor returns after all fees, expenses, and carry. We benchmark against market alternatives an investor could actually access. And we distinguish realised from unrealised returns in every statement. No dressing up paper marks as performance.
-            </p>
-          </motion.div>
-        </div>
+      <section className="px-6 sm:px-10 lg:px-16 xl:px-20 py-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <h2 className="text-2xl md:text-3xl">Want to hear about the next opportunity?</h2>
+        <Link href="/contact" className="bg-navy text-white hover:bg-navy-deep px-7 py-3.5 text-[15px] text-center transition-colors">Contact us</Link>
       </section>
     </>
   );

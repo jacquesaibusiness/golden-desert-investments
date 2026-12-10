@@ -2,11 +2,28 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/site';
+import { organizationSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'Golden Desert Investment Consultant — Regional Expertise, Global Standards',
-  description: 'Golden Desert Investment Consultant LLC is a Dubai-based investment advisory firm specialising in SPV structuring, real estate, and institutional capital deployment across the UAE and MENA.',
-  keywords: 'Dubai investments, investment advisory, SPV structuring, real estate, Golden Desert Investment Consultant, MENA',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Investment Consultant in Dubai | Golden Desert Investment Consultant',
+    template: '%s | Golden Desert',
+  },
+  description:
+    'Golden Desert Investment Consultant is a Dubai investment advisory firm. We find, check and structure real estate and private investments in the UAE, with our own brokerage and construction companies.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Golden Desert Investment Consultant',
+    locale: 'en_AE',
+    url: SITE_URL,
+    images: [{ url: '/photos/dubai-marina-aerial.jpg', alt: 'Dubai Marina from above' }],
+  },
+  twitter: { card: 'summary_large_image' },
+  robots: { index: true, follow: true },
+  icons: { icon: '/gd-logo-1.jpg', apple: '/gd-logo-1.jpg' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -15,10 +32,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-        <meta name="theme-color" content="#0B1F3A" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&family=Public+Sans:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+        <meta name="theme-color" content="#F6F2EA" />
+        <JsonLd data={organizationSchema()} />
       </head>
-      <body className="bg-cream antialiased">
+      <body className="bg-paper text-ink antialiased">
         <Navbar />
         <main>{children}</main>
         <Footer />
