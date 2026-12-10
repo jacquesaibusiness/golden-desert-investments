@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -16,20 +16,17 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-navy/98 backdrop-blur-md shadow-lg' : 'bg-transparent'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur-md border-b border-white/10">
+      <div className="px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex items-center justify-between h-20">
-          <Link href="/" className="flex items-center gap-3">
-            <Image src="/gd-logo-dark.png" alt="Golden Desert Investment Consultant" width={72} height={72} className={`object-contain transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} />
+          <Link href="/" className="flex items-center gap-3" aria-label="Golden Desert Investment Consultant, home">
+            <Image src="/gd-mark.png" alt="" width={48} height={40} className="h-10 w-auto object-contain" />
+            <span className="leading-none">
+              <span className="block font-serif text-xl text-white tracking-[0.04em]">GOLDEN DESERT</span>
+              <span className="block text-[10px] text-gold uppercase tracking-[0.2em] mt-1">Investment Consultant</span>
+            </span>
           </Link>
 
           <div className="hidden lg:flex items-center gap-1">

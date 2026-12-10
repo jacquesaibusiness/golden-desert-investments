@@ -24,24 +24,21 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-navy/65 via-navy/20 to-transparent" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-28 md:pt-20">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="max-w-3xl"
+            transition={{ duration: 0.8 }}
+            className="max-w-7xl text-left"
           >
-            <div className="mb-8">
-              <Image src="/gd-logo-dark.png" alt="Golden Desert Investment Consultant" width={160} height={160} className="object-contain" />
-            </div>
-            <span className="text-gold font-semibold text-xs uppercase tracking-[0.15em] mb-6 block">
+            <span className="text-gold font-semibold text-base md:text-lg uppercase tracking-[0.3em] mb-6 block">
               Dubai · Est. 2024
             </span>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-medium text-white mb-6 leading-[1.05] -tracking-[0.01em]">
+            <h1 className="text-5xl md:text-7xl xl:text-[5.5rem] font-serif font-medium text-white mb-8 leading-[1.05] -tracking-[0.01em]">
               Regional expertise.
               <span className="text-gold italic font-normal block">Global</span> standards.
             </h1>
-            <p className="text-white/82 text-lg md:text-xl mb-10 max-w-2xl leading-relaxed">
+            <p className="text-white/82 text-xl md:text-2xl mb-12 max-w-4xl leading-relaxed">
               Golden Desert Investment Consultant is an independent advisory firm deploying institutional capital across the UAE and wider MENA region. We structure, underwrite, and steward investments with the discipline of a family office and the agility of a founder-led team.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
