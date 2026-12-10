@@ -22,7 +22,7 @@ export default function Navbar() {
       <div className="px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-3" aria-label="Golden Desert Investment Consultant, home">
-            <Image src="/gd-mark.png" alt="" width={48} height={40} className="h-10 w-auto object-contain" />
+            <Image src="/gd-mark.png" alt="" width={44} height={41} className="h-10 w-auto object-contain" />
             <span className="leading-none">
               <span className="block font-serif text-xl text-white tracking-[0.04em]">GOLDEN DESERT</span>
               <span className="block text-[10px] text-gold uppercase tracking-[0.2em] mt-1">Investment Consultant</span>
