@@ -1,65 +1,37 @@
 @import "tailwindcss";
 
-/*
-  Golden Desert, Dec 2026 refresh.
-  Warm paper and ink with the brand navy for a few dark bands.
-  Gold comes from the logo and is used for small accents only.
-*/
 @theme {
-  --color-paper: #F6F2EA;
-  --color-paper-deep: #ECE5D8;
-  --color-ink: #1B1E24;
-  --color-ink-soft: #5A5650;
-  --color-line: #DCD3C3;
-  --color-navy: #15263D;
-  --color-navy-deep: #0E1A2B;
-  --color-gold: #9C7A36;
-  --color-gold-light: #CDAE6E;
+  --color-navy: #1A3B5D;
+  --color-navy-light: #2A5580;
+  --color-navy-dark: #0F2440;
+  --color-gold: #BD9645;
+  --color-gold-light: #D4B06A;
+  --color-gold-dark: #9A7A32;
+  --color-cream: #FAF8F5;
+  --color-cream-warm: #F5F0E8;
+  --color-charcoal: #2D2D2D;
+  --color-grey: #8C8C8C;
+  --color-grey-light: #E5E5E5;
   --color-white: #FFFFFF;
-
-  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--font-sans);
-  color: var(--color-ink);
-  background-color: var(--color-paper);
+  color: #2D2D2D;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
-p { text-wrap: pretty; }
-
-/* Small section label */
-.label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-a { text-underline-offset: 0.2em; }
-
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.25s ease;
-}
-.link-underline:hover { background-size: 100% 1px; }
-
-::selection { background: #E6D6B0; color: var(--color-ink); }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb { background: var(--color-navy); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }

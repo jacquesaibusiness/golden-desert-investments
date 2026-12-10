@@ -1,80 +1,104 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import Wordmark from './Wordmark';
+import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
-  { href: '/services', label: 'Services' },
-  { href: '/portfolio', label: 'Approach' },
-  { href: '/subsidiaries', label: 'Group' },
+  { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/team', label: 'Team' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/insights', label: 'Insights' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-line">
-      <div className="px-6 sm:px-10 lg:px-16 xl:px-20">
-        <div className="flex items-center justify-between h-[76px]">
-          <Wordmark />
-
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
-            {navLinks.map((l) => {
-              const active = pathname === l.href;
-              return (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className={`text-[15px] link-underline ${active ? 'text-ink' : 'text-ink-soft hover:text-ink'}`}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  {l.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <Link
-            href="/contact"
-            className="hidden lg:inline-block bg-navy text-white hover:bg-navy-deep px-5 py-2.5 text-[14px] transition-colors"
-          >
-            Contact us
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-navy/98 backdrop-blur-md shadow-lg' : 'bg-transparent'}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          <Link href="/" className="flex items-center gap-3">
+            <Image src="/gd-logo-dark.png" alt="Golden Desert Investment Consultant" width={72} height={72} className={`object-contain transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} />
           </Link>
 
+          <div className="hidden lg:flex items-center gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-white/80 hover:text-gold px-4 py-2 text-sm font-medium transition-colors duration-200"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="hidden lg:block">
+            <Link
+              href="/contact"
+              className="bg-gold hover:bg-gold-light text-navy font-semibold px-6 py-2.5 rounded text-sm transition-all duration-200 hover:shadow-lg hover:shadow-gold/20"
+            >
+              Invest With Us
+            </Link>
+          </div>
+
           <button
-            onClick={() => setOpen(!open)}
-            className="lg:hidden -mr-2 p-2 text-ink"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
+            onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden text-white p-2"
+            aria-label="Toggle menu"
           >
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              {open ? <path d="M6 18L18 6M6 6l12 12" /> : <path d="M4 8h16M4 16h16" />}
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {isOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
             </svg>
           </button>
         </div>
       </div>
 
-      {open && (
-        <div className="lg:hidden border-t border-line bg-paper">
-          <nav className="px-6 sm:px-10 py-4 flex flex-col" aria-label="Mobile">
-            {[...navLinks, { href: '/contact', label: 'Contact' }].map((l) => (
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-navy/98 backdrop-blur-md border-t border-white/10"
+          >
+            <div className="px-4 py-4 space-y-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="block text-white/80 hover:text-gold px-4 py-3 text-base font-medium transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ))}
               <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="py-3 border-b border-line last:border-0 font-serif text-2xl text-ink"
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                className="block bg-gold text-navy font-semibold px-4 py-3 rounded text-center mt-4"
               >
-                {l.label}
+                Invest With Us
               </Link>
-            ))}
-          </nav>
-        </div>
-      )}
-    </header>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
   );
 }
